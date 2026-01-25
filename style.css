@@ -60,30 +60,65 @@ body {
 }
 
 .animated-text {
-    color: transparent;
-    font-size: clamp(3rem, 8vw, 6rem);
-    background-image: url("vortice.gif");
-    background-position: center;
-    background-size: cover;
-    -webkit-background-clip: text;
-    background-clip: text;
-    /* Sombras sutiles para resaltar sin opacar el GIF */
-    text-shadow: 
-        0 0 20px rgba(0, 243, 255, 0.3),
-        0 0 40px rgba(0, 243, 255, 0.5),
-        0 0 60px rgba(0, 243, 255, 0.3),
-        1px 1px 2px rgba(0, 0, 0, 0.5);
-    margin-bottom: 20px;
+    font-size: clamp(2.5rem, 7vw, 6rem);
+    color: var(--color_main);
+    font-family: 'Courier New', monospace;
     font-weight: 700;
-    letter-spacing: 3px;
-    /* Filtro para hacer el GIF más vibrante */
-    filter: brightness(1.5) contrast(1.3) saturate(1.2);
-    /*animation: pulse-glow 1s ease-in-out infinite;*/
-    /* Evita parpadeos causados por el canvas */
+    margin-bottom: 30px;
     position: relative;
-    z-index: 100;
-    pointer-events: auto;
-    isolation: isolate;
+    line-height: 1.2;
+    text-shadow: 
+        0 0 10px rgba(0, 243, 255, 0.5),
+        0 0 20px rgba(0, 243, 255, 0.3);
+}
+
+/* Solo ocultar en móviles para el efecto de escritura */
+@media (max-width: 1023px) {
+    .animated-text {
+        opacity: 0;
+    }
+}
+
+/* Cursor parpadeante para efecto de escritura */
+.typing-cursor {
+    color: var(--color_main);
+    animation: blink 0.7s infinite;
+    font-weight: 400;
+}
+
+@keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
+
+@media (min-width: 1024px) {
+    .animated-text {
+        color: transparent;
+        font-family: 'Inter', sans-serif;
+        font-size: clamp(3rem, 8vw, 6rem);
+        background-image: url("vortice.gif");
+        background-position: center;
+        background-size: cover;
+        -webkit-background-clip: text;
+        background-clip: text;
+        /* Sombras sutiles para resaltar sin opacar el GIF */
+        text-shadow: 
+            0 0 20px rgba(0, 243, 255, 0.3),
+            0 0 40px rgba(0, 243, 255, 0.5),
+            0 0 60px rgba(0, 243, 255, 0.3),
+            1px 1px 2px rgba(0, 0, 0, 0.5);
+        margin-bottom: 20px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        /* Filtro para hacer el GIF más vibrante */
+        filter: brightness(1.5) contrast(1.3) saturate(1.2);
+        /*animation: pulse-glow 1s ease-in-out infinite;*/
+        /* Evita parpadeos causados por el canvas */
+        position: relative;
+        z-index: 100;
+        pointer-events: auto;
+        isolation: isolate;
+    }
 }
 
 @keyframes pulse-glow {
